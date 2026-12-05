@@ -33,8 +33,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Column(
             children: [
               // Stepper + Language + Skip
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
                 children: [
                   Row(
                     children: [1, 2, 3].map((idx) {
@@ -71,6 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         onPressed: state.toggleLang,
                         style: FilledButton.styleFrom(
                           minimumSize: const Size(0, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
                           shape: const StadiumBorder(),
                         ),
                         icon: const Icon(Icons.translate, size: 18),
@@ -83,6 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         onPressed: state.completeOnboarding,
                         style: TextButton.styleFrom(
                           minimumSize: const Size(0, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
                         ),
                         child: Text(
                           isMg ? 'Handingana' : 'Passer',
@@ -120,7 +122,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ? "Tanana roa mifandray amin'ny tenin'ny tanana"
                                   : 'Deux personnes communiquant en langue des signes',
                               width: double.infinity,
-                              height: 224,
+                              height: 192,
                               borderRadius: BorderRadius.circular(16),
                             ),
                           ),
@@ -134,8 +136,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   : AppColors.lightSecondaryContainer,
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                            child: Wrap(
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 8,
                               children: [
                                 Icon(
                                   Icons.vibration,
@@ -144,7 +147,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       ? AppColors.darkOnSecondaryContainer
                                       : AppColors.lightOnSecondaryContainer,
                                 ),
-                                const SizedBox(width: 8),
                                 Text(
                                   isMg
                                       ? '100% Hita maso & Mihovotra'

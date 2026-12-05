@@ -3,6 +3,8 @@
 .flutter-plugins-dependencies
 build/
 coverage/
+.idea/
+*.iml
 android/local.properties
 ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
