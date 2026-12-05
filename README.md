@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Rising Star
 
-# Run and deploy your AI Studio app
+Application Flutter/Dart de communication visuelle, de traduction en langue des
+signes et de sous-titrage pour les personnes sourdes et malentendantes à
+Madagascar. L'interface est disponible en malgache et en français.
 
-This contains everything you need to run your app locally.
+## Prérequis
 
-View your app in AI Studio: https://ai.studio/apps/3cbde23b-31e8-43db-8e51-97f2ba8cf2f6
+- Flutter SDK 3.3 ou ultérieur
+- Dart SDK fourni avec Flutter
 
-## Run Locally
+## Installation et lancement
 
-**Prerequisites:**  Node.js
+À la racine du dépôt :
 
+```bash
+flutter pub get
+flutter run
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Si les plateformes natives ne sont pas encore générées, lancez d'abord :
+
+```bash
+flutter create .
+```
+
+## Structure
+
+- `lib/` — application Flutter, écrans, état et thème
+- `assets/images/` — images intégrées, accessibles hors ligne
+- `design/` et `Design/` — références visuelles

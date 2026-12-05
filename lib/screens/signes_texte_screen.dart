@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/network_image_fallback.dart';
+import '../widgets/asset_image_fallback.dart';
 import '../widgets/screen_top_bar.dart';
 
 class SignesTexteScreen extends StatefulWidget {
@@ -50,7 +50,7 @@ class _SignesTexteScreenState extends State<SignesTexteScreen> {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            NetworkImageFallback(
+                            AssetImageFallback(
                               imageKey: ImageAssetKey.signCameraPerson,
                               alt: isMg
                                   ? "Olona manao tenin'ny tanana"

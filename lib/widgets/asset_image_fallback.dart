@@ -3,14 +3,14 @@ import '../data/dictionary_data.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 
-class NetworkImageFallback extends StatelessWidget {
+class AssetImageFallback extends StatelessWidget {
   final ImageAssetKey imageKey;
   final String alt;
   final double? width;
   final double? height;
   final BorderRadius? borderRadius;
 
-  const NetworkImageFallback({
+  const AssetImageFallback({
     super.key,
     required this.imageKey,
     required this.alt,
@@ -22,10 +22,10 @@ class NetworkImageFallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final url = kImageUrls[imageKey] ?? '';
+    final path = kImageAssets[imageKey]!;
 
-    final image = Image.network(
-      url,
+    final image = Image.asset(
+      path,
       width: width,
       height: height,
       fit: BoxFit.cover,

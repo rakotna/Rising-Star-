@@ -1,8 +1,11 @@
-node_modules/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
 build/
-dist/
 coverage/
+android/local.properties
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
 .DS_Store
 *.log
 .env*
-!.env.example

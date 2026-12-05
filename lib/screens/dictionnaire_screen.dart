@@ -4,7 +4,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_bottom_nav.dart';
-import '../widgets/network_image_fallback.dart';
+import '../widgets/asset_image_fallback.dart';
 
 class DictionnaireScreen extends StatefulWidget {
   const DictionnaireScreen({super.key});
@@ -167,7 +167,7 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                 children: [
                   Stack(
                     children: [
-                      NetworkImageFallback(
+                      AssetImageFallback(
                         imageKey: featured.imageKey,
                         alt: isMg ? featured.titleMg : featured.titleFr,
                         width: double.infinity,
@@ -297,7 +297,7 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                     state.triggerHaptic();
                     setState(() => _featuredId = sign.id);
                   },
-                  leading: NetworkImageFallback(
+                  leading: AssetImageFallback(
                     imageKey: sign.imageKey,
                     alt: isMg ? sign.titleMg : sign.titleFr,
                     width: 64,

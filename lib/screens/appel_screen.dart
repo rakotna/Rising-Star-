@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/network_image_fallback.dart';
+import '../widgets/asset_image_fallback.dart';
 
 class AppelScreen extends StatefulWidget {
   const AppelScreen({super.key});
@@ -88,7 +88,7 @@ class _AppelScreenState extends State<AppelScreen> {
                               child: Icon(Icons.videocam_off,
                                   color: AppColors.darkOnSurfaceVariant),
                             )
-                          : NetworkImageFallback(
+                          : AssetImageFallback(
                               imageKey: ImageAssetKey.signCameraPerson,
                               alt: isMg ? 'Sary kelinao' : 'Aperçu caméra',
                               borderRadius: BorderRadius.circular(18),
@@ -109,7 +109,7 @@ class _AppelScreenState extends State<AppelScreen> {
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
-                              NetworkImageFallback(
+                              AssetImageFallback(
                                 imageKey: ImageAssetKey.videoCallColleague,
                                 alt: isMg
                                     ? "Ny mpiara-miasa aminao eo amin'ny antso"

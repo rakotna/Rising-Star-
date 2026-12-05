@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/network_image_fallback.dart';
+import '../widgets/asset_image_fallback.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -114,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ),
                               ],
                             ),
-                            child: NetworkImageFallback(
+                            child: AssetImageFallback(
                               imageKey: ImageAssetKey.onboardingHands,
                               alt: isMg
                                   ? "Tanana roa mifandray amin'ny tenin'ny tanana"
