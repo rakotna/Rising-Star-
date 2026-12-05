@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -147,7 +147,7 @@ class AccueilScreen extends StatelessWidget {
                               (isDark
                                       ? AppColors.darkOnPrimary
                                       : AppColors.lightOnPrimary)
-                                  .withOpacity(0.9),
+                                  .withValues(alpha: 0.9),
                             ),
                           ),
                         ],

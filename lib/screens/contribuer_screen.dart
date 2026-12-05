@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -173,7 +173,7 @@ class _ContribuerScreenState extends State<ContribuerScreen> {
                                         : _badge == 'OK'
                                             ? AppColors.confirmGreen
                                             : AppColors.lightPrimary
-                                                .withOpacity(0.9),
+                                                .withValues(alpha: 0.9),
                                     shape: BoxShape.circle,
                                   ),
                                   alignment: Alignment.center,

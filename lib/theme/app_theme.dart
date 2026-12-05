@@ -1,5 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+TextTheme _interTextTheme(TextTheme baseTheme) {
+  return TextTheme(
+    displayLarge: GoogleFonts.inter(textStyle: baseTheme.displayLarge),
+    displayMedium: GoogleFonts.inter(textStyle: baseTheme.displayMedium),
+    displaySmall: GoogleFonts.inter(textStyle: baseTheme.displaySmall),
+    headlineLarge: GoogleFonts.inter(textStyle: baseTheme.headlineLarge),
+    headlineMedium: GoogleFonts.inter(textStyle: baseTheme.headlineMedium),
+    headlineSmall: GoogleFonts.inter(textStyle: baseTheme.headlineSmall),
+    titleLarge: GoogleFonts.inter(textStyle: baseTheme.titleLarge),
+    titleMedium: GoogleFonts.inter(textStyle: baseTheme.titleMedium),
+    titleSmall: GoogleFonts.inter(textStyle: baseTheme.titleSmall),
+    bodyLarge: GoogleFonts.inter(textStyle: baseTheme.bodyLarge),
+    bodyMedium: GoogleFonts.inter(textStyle: baseTheme.bodyMedium),
+    bodySmall: GoogleFonts.inter(textStyle: baseTheme.bodySmall),
+    labelLarge: GoogleFonts.inter(textStyle: baseTheme.labelLarge),
+    labelMedium: GoogleFonts.inter(textStyle: baseTheme.labelMedium),
+    labelSmall: GoogleFonts.inter(textStyle: baseTheme.labelSmall),
+  );
+}
 
 class AppColors {
   static const Color brandBlue = Color(0xFF1F4E8C);
@@ -165,7 +185,7 @@ ThemeData buildLightTheme() {
       outline: AppColors.lightOutline,
       outlineVariant: AppColors.lightOutlineVariant,
     ),
-    textTheme: GoogleFonts.interTextTheme(),
+    textTheme: _interTextTheme(ThemeData.light().textTheme),
   );
 }
 
@@ -193,6 +213,6 @@ ThemeData buildDarkTheme() {
       outline: AppColors.darkOutline,
       outlineVariant: AppColors.darkOutlineVariant,
     ),
-    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+    textTheme: _interTextTheme(ThemeData.dark().textTheme),
   );
 }

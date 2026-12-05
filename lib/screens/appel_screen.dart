@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -123,7 +123,7 @@ class _AppelScreenState extends State<AppelScreen> {
                                   padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     color: AppColors.darkSurfaceContainerLowest
-                                        .withOpacity(0.92),
+                                        .withValues(alpha: 0.92),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
                                         color: AppColors.darkOutlineVariant),
