@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="mg"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rising Star — Signes → Texte/Voix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d19c70eac668da79===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1F4E8C',
+        'brand-teal': '#19B5A5',
+        'brand-bg': '#F6F8FB',
+        'emergency-red': '#D93025',
+        'confirm-green': '#1E8E3E',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#006A60',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#74F8E6',
+        'light-on-secondary-container': '#00201C',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#BB1713',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#410001',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DFE2EE',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C3C6D2',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#A9C7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#8FFA9B',
+        'light-on-success-container': '#002108',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#54DBCA',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#005048',
+        'dark-on-secondary-container': '#B4FFF2',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFEDE3',
+        'dark-error': '#FFB4A9',
+        'dark-on-error': '#690002',
+        'dark-error-container': '#930004',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#1F4E8C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#73DC82',
+        'dark-on-success': '#003912',
+        'dark-success-container': '#00531E',
+        'dark-on-success-container': '#C6FFC6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'caption': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'caption-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'caption-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface">
+    <!-- Top Contextual Header -->
+    <header class="px-page-margin pt-3 pb-3 flex items-center justify-between gap-2 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <a href="../02-accueil/Accueil.html" class="min-h-[48px] px-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-2">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Hiverina" data-fr="Retour">Hiverina</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg" data-mg="Fihetsika → Soratra" data-fr="Signes → Texte">Fihetsika → Soratra</h1>
+      <button type="button" onclick="toggleLang()" class="min-h-[48px] px-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">translate</span>
+        <span id="lang-label" data-design-text-token="label-sm" class="font-label text-label-sm">MG</span>
+      </button>
+    </header>
+
+    <!-- Full Camera Preview with Hand & Torso Landmarks -->
+    <main class="flex-1 flex flex-col justify-between p-page-margin gap-4">
+      <div class="relative rounded-xl overflow-hidden bg-dark-surface-container-lowest shadow-md min-h-[380px] flex-1">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSuKCCkQ6Gfz48Gi96mp6kUBVPv4zYOlEoi6SaFN7fqHI0TCBV2Ss_csuk1lj71dRF8ZK5uAQZb-IQe2ebBlsIODISKeXK56OCS-1CFjUl3qZBYeiGKwLEeQyovhu4xjORFU9J8_libCJoy0FaWPwRAwPcaWDuhbQkBi3rIa1wmXwm8a3r1Kdt6ELJ_11wT88fYK9mkcIBG0uTRFz6TjldJBS9cq4-3JUlb337NiMirW3RZGPiYkJSio-DsY4" alt="Olona manao tenin&#39;ny tanana eo anoloan&#39;ny fakan-tsary" class="w-full h-full object-cover min-h-[380px]" data-stitch-original-src="a54b4b86c479b9aa===../../images/sign_camera_person.jpg">
+        <!-- Detection Frame & Hand/Bust Landmarks Overlay -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 400" fill="none" aria-hidden="true">
+          <rect x="28" y="24" width="304" height="340" rx="20" stroke="#19B5A5" stroke-width="3" stroke-dasharray="10 6"></rect>
+          <!-- Torso & Shoulder Landmarks -->
+          <circle cx="130" cy="240" r="6" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="230" cy="240" r="6" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <line x1="130" y1="240" x2="230" y2="240" stroke="#19B5A5" stroke-width="2.5"></line>
+          <!-- Left Hand Landmarks -->
+          <circle cx="112" cy="195" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="102" cy="168" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="122" cy="164" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <line x1="130" y1="240" x2="112" y2="195" stroke="#19B5A5" stroke-width="2"></line>
+          <line x1="112" y1="195" x2="102" y2="168" stroke="#19B5A5" stroke-width="2"></line>
+          <line x1="112" y1="195" x2="122" y2="164" stroke="#19B5A5" stroke-width="2"></line>
+          <!-- Right Hand Landmarks -->
+          <circle cx="248" cy="188" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="238" cy="158" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="258" cy="160" r="5" fill="#19B5A5" stroke="#FFFFFF" stroke-width="2"></circle>
+          <line x1="230" y1="240" x2="248" y2="188" stroke="#19B5A5" stroke-width="2"></line>
+          <line x1="248" y1="188" x2="238" y2="158" stroke="#19B5A5" stroke-width="2"></line>
+          <line x1="248" y1="188" x2="258" y2="160" stroke="#19B5A5" stroke-width="2"></line>
+        </svg>
+
+        <!-- Top Camera Badges -->
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-success-container text-light-on-success-container shadow-sm">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">back_hand</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Tanana hita tsara" data-fr="Mains détectées">Tanana hita tsara</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm">
+            <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">vibration</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Haptique OK</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Translated Text Banner + Confidence Bar -->
+      <section class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-5 shadow-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-mg="Fandikana mivantana" data-fr="Traduction en direct">Fandikana mivantana</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-success dark:text-dark-success tabular-nums" data-mg="Fahatokisana 92%" data-fr="Confiance 92%">Fahatokisana 92%</span>
+        </div>
+
+        <!-- Colored Confidence Bar -->
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Indicateur de confiance">
+          <div class="h-full w-11/12 rounded-full bg-light-success dark:bg-dark-success"></div>
+        </div>
+
+        <p id="translated-output" data-design-text-token="caption-md" class="font-caption text-caption-md text-light-on-surface dark:text-dark-on-surface" data-mg="« Salama, mila fanampiana amin&#39;ny taratasy aho. »" data-fr="« Bonjour, j&#39;ai besoin d&#39;aide pour ce document. »">« Salama, mila fanampiana amin&#39;ny taratasy aho. »</p>
+
+        <!-- Action Buttons: Lire à voix haute, Corriger, Effacer -->
+        <div class="grid grid-cols-1 gap-3 pt-1">
+          <button type="button" onclick="triggerReadAloud()" class="min-h-[56px] w-full px-5 py-3 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline font-semibold inline-flex items-center justify-center gap-3 shadow-sm">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Vakiana mafy (Voix)" data-fr="Lire à voix haute">Vakiana mafy (Voix)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" class="min-h-[56px] px-4 py-3 rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Ahitsy" data-fr="Corriger">Ahitsy</span>
+            </button>
+            <button type="button" onclick="clearOutput()" class="min-h-[56px] px-4 py-3 rounded-xl bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">backspace</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Fafana" data-fr="Effacer">Fafana</span>
+            </button>
+          </div>
+        </div>
+        <div id="visual-feedback" class="hidden rounded-lg bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container px-4 py-2.5 flex items-center gap-2" role="status">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">graphic_eq</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Eo am-pamakiana mafy + hovotra..." data-fr="Lecture vocale en cours + retour haptique...">Eo am-pamakiana mafy + hovotra...</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentLang = 'mg';
+    try { currentLang = localStorage.getItem('rs_lang') || 'mg'; } catch (e) {}
+    function applyLang() {
+      document.querySelectorAll('[data-mg]').forEach(el => {
+        el.textContent = currentLang === 'mg' ? el.getAttribute('data-mg') : el.getAttribute('data-fr');
+      });
+      document.getElementById('lang-label').textContent = currentLang.toUpperCase();
+    }
+    function toggleLang() {
+      currentLang = currentLang === 'mg' ? 'fr' : 'mg';
+      try { localStorage.setItem('rs_lang', currentLang); } catch (e) {}
+      applyLang();
+    }
+    function triggerReadAloud() {
+      document.getElementById('visual-feedback').classList.remove('hidden');
+    }
+    function clearOutput() {
+      document.getElementById('translated-output').textContent = currentLang === 'mg' ? 'Miandry fihetsika...' : 'En attente de signes...';
+      document.getElementById('visual-feedback').classList.add('hidden');
+    }
+    applyLang();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="mg"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rising Star — Resaka / Conversation mixte</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d19c70eac668da79===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1F4E8C',
+        'brand-teal': '#19B5A5',
+        'brand-bg': '#F6F8FB',
+        'emergency-red': '#D93025',
+        'confirm-green': '#1E8E3E',
+        'light-primary': '#1F4E8C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#001B3D',
+        'light-secondary': '#006A60',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#74F8E6',
+        'light-on-secondary-container': '#00201C',
+        'light-tertiary': '#582C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#BB1713',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#410001',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DFE2EE',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C3C6D2',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#A9C7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2A',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#8FFA9B',
+        'light-on-success-container': '#002108',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1F4E8C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#54DBCA',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#005048',
+        'dark-on-secondary-container': '#B4FFF2',
+        'dark-tertiary': '#FFB77E',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFEDE3',
+        'dark-error': '#FFB4A9',
+        'dark-on-error': '#690002',
+        'dark-error-container': '#930004',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C3C6D2',
+        'dark-outline': '#8D919B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#1F4E8C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#73DC82',
+        'dark-on-success': '#003912',
+        'dark-success-container': '#00531E',
+        'dark-on-success-container': '#C6FFC6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'caption': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'caption-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'caption-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface pb-28">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-3 pb-3 flex items-center justify-between gap-2 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-mg="Resaka mifangaro" data-fr="Conversation mixte">Resaka mifangaro</span>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg" data-mg="Rindra (Mpiara-miasa)" data-fr="Rindra (Collègue)">Rindra (Mpiara-miasa)</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleLang()" class="min-h-[48px] px-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">translate</span>
+          <span id="lang-label" data-design-text-token="label-sm" class="font-label text-label-sm">MG</span>
+        </button>
+        <a href="../08-urgence/Urgence.html" class="min-h-[48px] px-3 rounded-xl bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">warning</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="VONJY" data-fr="URGENCE">VONJY</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Thread Messages -->
+    <main id="chat-feed" class="flex-1 px-page-margin py-4 flex flex-col gap-4">
+      <!-- Bubble 1: Voix transcrite (Interlocuteur) -->
+      <article class="self-start max-w-[85%] rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-4 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center gap-2 text-light-secondary dark:text-dark-secondary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">record_voice_over</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Feo nadika ho soratra • 09:35" data-fr="Voix transcrite • 09:35">Feo nadika ho soratra • 09:35</span>
+        </div>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg" data-mg="Salama Hery, afaka jerena miaraka ve ny antontan-taratasy ?" data-fr="Bonjour Hery, on peut regarder le dossier ensemble ?">Salama Hery, afaka jerena miaraka ve ny antontan-taratasy ?</p>
+      </article>
+
+      <!-- Bubble 2: Signe traduit (Moi) -->
+      <article class="self-end max-w-[85%] rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-4 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center gap-2 opacity-90">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">sign_language</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Fihetsika nadika • 09:36" data-fr="Signe traduit • 09:36">Fihetsika nadika • 09:36</span>
+        </div>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg" data-mg="Eny, vonona aho izao. Andao atao." data-fr="Oui, je suis prêt maintenant. Allons-y.">Eny, vonona aho izao. Andao atao.</p>
+      </article>
+
+      <!-- Bubble 3: Texte saisi (Moi) -->
+      <article class="self-end max-w-[85%] rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container p-4 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Soratra nampidirina • 09:37" data-fr="Texte saisi • 09:37">Soratra nampidirina • 09:37</span>
+        </div>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg" data-mg="Ao amin&#39;ny efitrano B isika no mihaona." data-fr="On se retrouve en salle B.">Ao amin&#39;ny efitrano B isika no mihaona.</p>
+      </article>
+    </main>
+
+    <!-- Quick Phrases + Input Bar -->
+    <section class="px-page-margin py-3 bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-3">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" onclick="sendQuick(this)" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0 inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg text-light-primary dark:text-dark-primary" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Azonao averina ve ?" data-fr="Pouvez-vous répéter ?">Azonao averina ve ?</span>
+        </button>
+        <button type="button" onclick="sendQuick(this)" class="min-h-[48px] px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0 inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">support_agent</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg" data-mg="Mila fanampiana aho" data-fr="J&#39;ai besoin d&#39;aide">Mila fanampiana aho</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../03-signes-texte/SignesTexte.html" aria-label="Signes vers texte" class="min-w-[56px] min-h-[56px] rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">sign_language</span>
+        </a>
+        <input id="msg-input" type="text" placeholder="Hanoratra hafatra..." class="flex-1 min-h-[56px] px-4 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-lg">
+        <button type="button" onclick="sendInput()" class="min-w-[56px] min-h-[56px] px-4 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">send</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigation principale" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-2 py-1.5 z-40">
+      <div class="grid grid-cols-5 gap-1">
+        <a href="../02-accueil/Accueil.html" class="min-h-[56px] rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col items-center justify-center gap-0.5 px-1">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Fandraisana" data-fr="Accueil">Accueil</span>
+        </a>
+        <a href="../05-conversation/Conversation.html" aria-current="page" class="min-h-[56px] rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex flex-col items-center justify-center gap-0.5 px-1">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Resaka" data-fr="Discussion">Discussion</span>
+        </a>
+        <a href="../06-appel/Appel.html" class="min-h-[56px] rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col items-center justify-center gap-0.5 px-1">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Antso" data-fr="Appel">Appel</span>
+        </a>
+        <a href="../07-dictionnaire/Dictionnaire.html" class="min-h-[56px] rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col items-center justify-center gap-0.5 px-1">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Rakibolana" data-fr="Dico">Dico</span>
+        </a>
+        <a href="../12-parametres/Parametres.html" class="min-h-[56px] rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col items-center justify-center gap-0.5 px-1">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm" data-mg="Kaonty" data-fr="Profil">Profil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let currentLang = 'mg';
+    try { currentLang = localStorage.getItem('rs_lang') || 'mg'; } catch (e) {}
+    function applyLang() {
+      document.querySelectorAll('[data-mg]').forEach(el => {
+        el.textContent = currentLang === 'mg' ? el.getAttribute('data-mg') : el.getAttribute('data-fr');
+      });
+      document.getElementById('lang-label').textContent = currentLang.toUpperCase();
+    }
+    function toggleLang() {
+      currentLang = currentLang === 'mg' ? 'fr' : 'mg';
+      try { localStorage.setItem('rs_lang', currentLang); } catch (e) {}
+      applyLang();
+    }
+    function appendMessage(text) {
+      const feed = document.getElementById('chat-feed');
+      const art = document.createElement('article');
+      art.className = 'self-end max-w-[85%] rounded-xl bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container p-4 shadow-sm flex flex-col gap-1';
+      art.innerHTML = '<span class="font-label text-label-sm">Soratra • Izao</span><p class="font-body text-body-lg"></p>';
+      art.querySelector('p').textContent = text;
+      feed.appendChild(art);
+    }
+    function sendQuick(btn) { appendMessage(btn.querySelector('[data-design-text-token]').textContent); }
+    function sendInput() {
+      const inp = document.getElementById('msg-input');
+      if (inp.value.trim()) { appendMessage(inp.value.trim()); inp.value = ''; }
+    }
+    applyLang();
+  </script>
+
+
+</body></html>
