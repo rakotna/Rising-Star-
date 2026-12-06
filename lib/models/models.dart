@@ -4,6 +4,7 @@ enum AppScreen {
   onboarding,
   accueil,
   signesTexte,
+  voixSignes,
   voixTexte,
   conversation,
   appel,
@@ -15,7 +16,7 @@ enum AppScreen {
   parametres,
 }
 
-enum SignCategory { salutations, urgence, travail, sante, chiffres }
+enum SignCategory { salutations, urgence, travail, sante, chiffres, nature }
 
 enum ImageAssetKey {
   onboardingHands,
@@ -38,6 +39,10 @@ class SignEntry {
   final String tipsFr;
   final List<String> gestureStepsMg;
   final List<String> gestureStepsFr;
+  final String levelMg;
+  final String levelFr;
+  final bool validated;
+  final String language;
 
   const SignEntry({
     required this.id,
@@ -52,7 +57,13 @@ class SignEntry {
     required this.tipsFr,
     required this.gestureStepsMg,
     required this.gestureStepsFr,
+    this.levelMg = 'Ambaratonga voalohany',
+    this.levelFr = 'Niveau débutant',
+    this.validated = true,
+    this.language = 'Malagasy',
   });
+
+  String get displayTitle => '$titleFr / $titleMg';
 }
 
 enum ChatMessageMode { voice, sign, text }

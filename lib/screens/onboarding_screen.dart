@@ -1,407 +1,303 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_canvas.dart';
 import '../widgets/asset_image_fallback.dart';
+import '../widgets/glass.dart';
+import '../widgets/gradient_button.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
-
-  @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
-
-class _OnboardingScreenState extends State<OnboardingScreen> {
-  int _step = 1;
 
   @override
   Widget build(BuildContext context) {
     final state = AppStateScope.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isMg = state.isMg;
 
-    final primaryColor = isDark ? AppColors.darkPrimary : AppColors.lightPrimary;
-    final onPrimary = isDark ? AppColors.darkOnPrimary : AppColors.lightOnPrimary;
-    final onSurface = isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface;
-    final onSurfaceVariant =
-        isDark ? AppColors.darkOnSurfaceVariant : AppColors.lightOnSurfaceVariant;
-
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-          child: Column(
-            children: [
-              // Stepper + Language + Skip
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [1, 2, 3].map((idx) {
-                      final active = _step == idx;
-                      return GestureDetector(
-                        onTap: () {
-                          state.triggerHaptic();
-                          setState(() => _step = idx);
-                        },
-                        child: Container(
-                          constraints:
-                              const BoxConstraints(minWidth: 44, minHeight: 44),
-                          alignment: Alignment.center,
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            width: active ? 32 : 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: active
-                                  ? primaryColor
-                                  : (isDark
-                                      ? AppColors.darkOutlineVariant
-                                      : AppColors.lightOutlineVariant),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                          ),
+    return AppCanvas(
+      glows: const [
+        Glow(0.88, 0.08, Color(0x59FF3D8B), 0.42),
+        Glow(0.5, 0.56, Color(0x3819D3F5), 0.46),
+      ],
+      child: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+                    child: Column(
+                      children: [
+                        _Header(
+                          isMg: isMg,
+                          onSkip: state.completeOnboarding,
                         ),
-                      );
-                    }).toList(),
-                  ),
-                  Row(
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: state.toggleLang,
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          shape: const StadiumBorder(),
-                        ),
-                        icon: const Icon(Icons.translate, size: 18),
-                        label: Text(
-                          isMg ? 'MG / fr' : 'FR / mg',
-                          style: AppTypography.labelSm(onSurface),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: state.completeOnboarding,
-                        style: TextButton.styleFrom(
-                          minimumSize: const Size(0, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                        ),
-                        child: Text(
-                          isMg ? 'Handingana' : 'Passer',
-                          style: AppTypography.labelLg(onSurfaceVariant),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Expanded(
-                child: _step == 1
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkSurfaceContainerLow
-                                  : AppColors.lightSurfaceContainerLowest,
-                              borderRadius: BorderRadius.circular(24),
-                              boxShadow: const [
-                                BoxShadow(
-                                  blurRadius: 12,
-                                  color: Color(0x14000000),
-                                  offset: Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: AssetImageFallback(
-                              imageKey: ImageAssetKey.onboardingHands,
-                              alt: isMg
-                                  ? "Tanana roa mifandray amin'ny tenin'ny tanana"
-                                  : 'Deux personnes communiquant en langue des signes',
-                              width: double.infinity,
-                              height: 192,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          const SizedBox(height: 24),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkSecondaryContainer
-                                  : AppColors.lightSecondaryContainer,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Wrap(
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              spacing: 8,
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 20, bottom: 16),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Icon(
-                                  Icons.vibration,
-                                  size: 18,
-                                  color: isDark
-                                      ? AppColors.darkOnSecondaryContainer
-                                      : AppColors.lightOnSecondaryContainer,
+                                _Headline(isMg: isMg),
+                                _Hero(
+                                  isMg: isMg,
+                                  height:
+                                      constraints.maxHeight < 900 ? 205 : 290,
                                 ),
-                                Text(
-                                  isMg
-                                      ? '100% Hita maso & Mihovotra'
-                                      : '100% Visuel & Haptique',
-                                  style: AppTypography.labelSm(
-                                    isDark
-                                        ? AppColors.darkOnSecondaryContainer
-                                        : AppColors.lightOnSecondaryContainer,
-                                  ),
+                                _BottomActions(
+                                  isMg: isMg,
+                                  onStart: state.completeOnboarding,
+                                  onExplore: () async {
+                                    await state.completeOnboarding();
+                                    if (context.mounted) {
+                                      state.navigate(AppScreen.accueil);
+                                    }
+                                  },
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 14),
-                          Text(
-                            isMg
-                                ? "Tongasoa eto amin'ny Rising Star"
-                                : 'Bienvenue sur Rising Star',
-                            style: AppTypography.headlineLg(onSurface),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            isMg
-                                ? "Mifandraisa mora foana eo amin'ny olona marenina sy ny olona mandre eto Madagasikara. Tsy mila feo na oviana na oviana."
-                                : 'Communiquez librement entre personnes sourdes et entendantes à Madagascar. Tout est visuel, écrit et tactile.',
-                            style: AppTypography.bodyLg(onSurfaceVariant),
-                          ),
-                        ],
-                      )
-                    : _step == 2
-                        ? Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                isMg ? "Dingana 2 amin'ny 3" : 'Étape 2 sur 3',
-                                style: AppTypography.labelSm(
-                                  isDark
-                                      ? AppColors.darkSecondary
-                                      : AppColors.lightSecondary,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                isMg
-                                    ? 'Fidio ny fiteninao'
-                                    : 'Choisissez votre langue',
-                                style: AppTypography.headlineLg(onSurface),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                isMg
-                                    ? "Azonao ovaina amin'ny tsindry iray foana ny fiteny."
-                                    : 'Vous pouvez basculer entre le malagasy et le français en un tap.',
-                                style: AppTypography.bodyLg(onSurfaceVariant),
-                              ),
-                              const SizedBox(height: 20),
-                              _LangOptionCard(
-                                title: 'Malagasy',
-                                subtitle: 'Fiteny fototra (Par défaut)',
-                                icon: Icons.language,
-                                selected: state.lang == AppLang.mg,
-                                onTap: () => state.setLang(AppLang.mg),
-                              ),
-                              const SizedBox(height: 16),
-                              _LangOptionCard(
-                                title: 'Français',
-                                subtitle: 'Interface et sous-titres',
-                                icon: Icons.translate,
-                                selected: state.lang == AppLang.fr,
-                                onTap: () => state.setLang(AppLang.fr),
-                              ),
-                            ],
-                          )
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                isMg ? "Dingana 3 amin'ny 3" : 'Étape 3 sur 3',
-                                style: AppTypography.labelSm(
-                                  isDark
-                                      ? AppColors.darkSecondary
-                                      : AppColors.lightSecondary,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                isMg
-                                    ? 'Alalana ilaina'
-                                    : 'Autorisations simples',
-                                style: AppTypography.headlineLg(onSurface),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                isMg
-                                    ? "Ampiasaina eo amin'ny findainao ihany ny sary sy ny feo."
-                                    : "Traitement sur l'appareil : vos vidéos restent privées.",
-                                style: AppTypography.bodyLg(onSurfaceVariant),
-                              ),
-                              const SizedBox(height: 20),
-                              _PermissionCard(
-                                icon: Icons.videocam,
-                                title: isMg ? 'Fakan-tsary (Caméra)' : 'Caméra',
-                                body: isMg
-                                    ? 'Mamaky ny fihetsiky ny tanana sy mandika izany ho soratra.'
-                                    : 'Détecte vos signes et les traduit en texte lisible.',
-                                containerBg: isDark
-                                    ? AppColors.darkPrimaryContainer
-                                    : AppColors.lightPrimaryContainer,
-                                containerFg: isDark
-                                    ? AppColors.darkOnPrimaryContainer
-                                    : AppColors.lightOnPrimaryContainer,
-                              ),
-                              const SizedBox(height: 14),
-                              _PermissionCard(
-                                icon: Icons.mic,
-                                title: isMg
-                                    ? 'Mikrô (Microphone)'
-                                    : 'Microphone',
-                                body: isMg
-                                    ? "Mandika ny feon'ny mpiteny ho soratra lehibe eo no ho eo."
-                                    : 'Transcrit la voix des interlocuteurs en grands sous-titres.',
-                                containerBg: isDark
-                                    ? AppColors.darkSecondaryContainer
-                                    : AppColors.lightSecondaryContainer,
-                                containerFg: isDark
-                                    ? AppColors.darkOnSecondaryContainer
-                                    : AppColors.lightOnSecondaryContainer,
-                              ),
-                            ],
-                          ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: FilledButton.icon(
-                  onPressed: () {
-                    if (_step < 3) {
-                      state.triggerHaptic();
-                      setState(() => _step++);
-                    } else {
-                      state.completeOnboarding();
-                    }
-                  },
-                  style: FilledButton.styleFrom(
-                    backgroundColor: primaryColor,
-                    foregroundColor: onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                        ),
+                      ],
                     ),
-                  ),
-                  icon: Icon(_step < 3 ? Icons.arrow_forward : Icons.check_circle),
-                  label: Text(
-                    _step == 1
-                        ? (isMg ? 'Manomboka' : 'Commencer')
-                        : _step == 2
-                            ? (isMg ? 'Manaraka' : 'Suivant')
-                            : (isMg ? 'Avela & Hiditra' : 'Autoriser et entrer'),
-                    style: AppTypography.labelLg(onPrimary),
                   ),
                 ),
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class _LangOptionCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
+class _Header extends StatelessWidget {
+  final bool isMg;
+  final VoidCallback onSkip;
 
-  const _LangOptionCard({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
+  const _Header({required this.isMg, required this.onSkip});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = selected
-        ? (isDark
-            ? AppColors.darkPrimaryContainer
-            : AppColors.lightPrimaryContainer)
-        : (isDark
-            ? AppColors.darkSurfaceContainerLow
-            : AppColors.lightSurfaceContainerLowest);
-    final fg = selected
-        ? (isDark
-            ? AppColors.darkOnPrimaryContainer
-            : AppColors.lightOnPrimaryContainer)
-        : (isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface);
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 72),
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            width: selected ? 2 : 1,
-            color: selected
-                ? (isDark ? AppColors.darkPrimary : AppColors.lightPrimary)
-                : (isDark
-                    ? AppColors.darkOutlineVariant
-                    : AppColors.lightOutlineVariant),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.onSurface,
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x33000000),
+                      blurRadius: 6,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.sign_language,
+                  size: 22,
+                  color: AppColors.bgIndigo,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  'SignMada',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.titleLg(
+                    AppColors.onSurface,
+                  ).copyWith(letterSpacing: -0.5),
+                ),
+              ),
+            ],
           ),
         ),
-        child: Row(
+        const SizedBox(width: 8),
+        Semantics(
+          button: true,
+          label: isMg ? 'Handingana' : 'Passer',
+          child: Glass(
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            blur: 16,
+            onTap: onSkip,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  isMg ? 'Handingana' : 'Passer',
+                  style: AppTypography.labelMd(AppColors.onSurface),
+                ),
+                const SizedBox(width: 4),
+                const Icon(
+                  Icons.skip_next,
+                  size: 18,
+                  color: AppColors.onSurface,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Headline extends StatelessWidget {
+  final bool isMg;
+
+  const _Headline({required this.isMg});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        children: [
+          Text(
+            isMg ? 'Mifampiresaha tsy misy' : 'Parlez sans',
+            textAlign: TextAlign.center,
+            style: AppTypography.displayLgMobile(AppColors.onSurface),
+          ),
+          BrandGradientText(
+            isMg ? 'sakana' : 'barrière',
+            style: AppTypography.displayLgMobile(AppColors.onSurface),
+          ),
+          const SizedBox(height: 12),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 310),
+            child: Text(
+              isMg
+                  ? 'Fihetsika, feo ary soratra mifandray eo noho eo ho an’ny rehetra.'
+                  : 'Signes, voix et texte traduits en direct entre personnes sourdes et entendantes.',
+              textAlign: TextAlign.center,
+              style: AppTypography.bodyMd(AppColors.onSurfaceSecondary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  final bool isMg;
+  final double height;
+
+  const _Hero({required this.isMg, required this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: SizedBox(
+        width: double.infinity,
+        height: height,
+        child: Stack(
+          alignment: Alignment.center,
           children: [
             Container(
-              width: 48,
-              height: 48,
+              width: 240,
+              height: 240,
               decoration: BoxDecoration(
-                color: selected
-                    ? (isDark ? AppColors.darkPrimary : AppColors.lightPrimary)
-                    : (isDark
-                        ? AppColors.darkSurfaceContainer
-                        : AppColors.lightSurfaceContainer),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                icon,
-                color: selected
-                    ? (isDark
-                        ? AppColors.darkOnPrimary
-                        : AppColors.lightOnPrimary)
-                    : fg,
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.brandCyan.withValues(alpha: 0.28),
+                    AppColors.brandCyan.withValues(alpha: 0),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: AppTypography.titleLg(fg)),
-                  Text(subtitle, style: AppTypography.labelSm(fg)),
-                ],
+            Container(
+              width: 210,
+              height: 210,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.brandCyan.withValues(alpha: 0.1),
+                border: Border.all(
+                  color: AppColors.brandCyan.withValues(alpha: 0.2),
+                ),
               ),
             ),
-            Icon(
-              selected ? Icons.check_circle : Icons.radio_button_unchecked,
-              color: fg,
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: SizedBox(
+                width: 220,
+                height: height - 20,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.black, Colors.black, Colors.transparent],
+                    stops: [0, 0.68, 1],
+                  ).createShader(rect),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(110),
+                    ),
+                    child: AssetImageFallback(
+                      imageKey: ImageAssetKey.onboardingHands,
+                      alt: isMg
+                          ? 'Olona mifampiresaka amin’ny tenin’ny tanana'
+                          : 'Personne communiquant en langue des signes',
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 24,
+              left: 8,
+              child: _Bubble(
+                Icons.mic,
+                isMg ? 'Feo' : 'Voix',
+                _Tone.violet,
+                -6,
+              ),
+            ),
+            Positioned(
+              bottom: 40,
+              left: 16,
+              child: _Bubble(
+                Icons.subtitles,
+                isMg ? 'Soratra' : 'Sous-titres',
+                _Tone.blue,
+                6,
+              ),
+            ),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: _Bubble(
+                Icons.photo_camera,
+                isMg ? 'Fakan-tsary' : 'Caméra',
+                _Tone.cyan,
+                6,
+              ),
+            ),
+            Positioned(
+              bottom: 56,
+              right: 8,
+              child: _Bubble(
+                Icons.sign_language,
+                isMg ? 'Famantarana' : 'Signes',
+                _Tone.pink,
+                -6,
+              ),
             ),
           ],
         ),
@@ -410,68 +306,206 @@ class _LangOptionCard extends StatelessWidget {
   }
 }
 
-class _PermissionCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String body;
-  final Color containerBg;
-  final Color containerFg;
+enum _Tone {
+  cyan(Color(0xFF3BE3FF), AppColors.btnBlue, Color(0x6119D3F5)),
+  violet(Color(0xFF9C7AFF), AppColors.primary, Color(0x667B4DFF)),
+  pink(Color(0xFFFF6BA6), AppColors.btnPink, Color(0x61FF3D8B)),
+  blue(Color(0xFF4791FF), AppColors.btnBlue, Color(0x661E6CF0));
 
-  const _PermissionCard({
-    required this.icon,
-    required this.title,
-    required this.body,
-    required this.containerBg,
-    required this.containerFg,
+  final Color from;
+  final Color to;
+  final Color glow;
+
+  const _Tone(this.from, this.to, this.glow);
+}
+
+class _Bubble extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final _Tone tone;
+  final double degrees;
+
+  const _Bubble(this.icon, this.label, this.tone, this.degrees);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Transform.rotate(
+          angle: degrees * math.pi / 180,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [tone.from, tone.to],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: tone.glow,
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            foregroundDecoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [
+                  Colors.white.withValues(alpha: 0.28),
+                  Colors.white.withValues(alpha: 0),
+                ],
+              ),
+            ),
+            child: Icon(icon, size: 24, color: AppColors.onSurface),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Glass(
+          blur: 16,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          child: Text(label, style: AppTypography.labelSm(AppColors.onSurface)),
+        ),
+      ],
+    );
+  }
+}
+
+class _BottomActions extends StatelessWidget {
+  final bool isMg;
+  final VoidCallback onStart;
+  final VoidCallback onExplore;
+
+  const _BottomActions({
+    required this.isMg,
+    required this.onStart,
+    required this.onExplore,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.darkSurfaceContainerLow
-            : AppColors.lightSurfaceContainerLowest,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: containerBg,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: containerFg),
+    return Column(
+      children: [
+        GradientButton(
+          onTap: onStart,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.waving_hand_outlined,
+                size: 22,
+                color: AppColors.onPrimary,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                isMg ? 'Hanomboka' : 'Commencer',
+                style: AppTypography.titleMd(AppColors.onPrimary),
+              ),
+            ],
           ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+        const SizedBox(height: 12),
+        GestureDetector(
+          onTap: onExplore,
+          behavior: HitTestBehavior.opaque,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  title,
-                  style: AppTypography.titleLg(
-                    isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface,
+                Flexible(
+                  child: Text(
+                    isMg ? 'Hijery ny rakibolana' : 'Explorer le dictionnaire',
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelLg(AppColors.onSurface),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  body,
-                  style: AppTypography.bodyMd(
-                    isDark
-                        ? AppColors.darkOnSurfaceVariant
-                        : AppColors.lightOnSurfaceVariant,
-                  ),
+                const SizedBox(width: 4),
+                const Icon(
+                  Icons.arrow_forward,
+                  size: 18,
+                  color: AppColors.onSurface,
                 ),
               ],
             ),
           ),
-        ],
+        ),
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 68,
+                height: 28,
+                child: Stack(
+                  children: [
+                    _CommunityAvatar(
+                      left: 0,
+                      imageKey: ImageAssetKey.onboardingHands,
+                    ),
+                    _CommunityAvatar(
+                      left: 20,
+                      imageKey: ImageAssetKey.signCameraPerson,
+                    ),
+                    _CommunityAvatar(
+                      left: 40,
+                      imageKey: ImageAssetKey.meetingSpeaker,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  isMg
+                      ? 'Namboarina niaraka tamin’ny fiarahamonina marenina'
+                      : 'Conçu avec la communauté sourde',
+                  style: AppTypography.labelMd(AppColors.onSurfaceSecondary),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CommunityAvatar extends StatelessWidget {
+  final double left;
+  final ImageAssetKey imageKey;
+
+  const _CommunityAvatar({required this.left, required this.imageKey});
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      left: left,
+      child: Container(
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.onSurface, width: 2),
+        ),
+        child: ClipOval(
+          child: AssetImageFallback(
+            imageKey: imageKey,
+            alt: 'SignMada',
+            width: 28,
+            height: 28,
+          ),
+        ),
       ),
     );
   }
