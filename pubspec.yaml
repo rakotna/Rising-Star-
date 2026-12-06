@@ -5,6 +5,7 @@ version: 1.0.0+1
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
@@ -16,6 +17,10 @@ dependencies:
   material_ui: any
   share_plus: ^13.3.1
   webview_flutter_web: ^0.2.3+4
+  camera: ^0.12.2
+  flutter_onnxruntime: ^1.10.0
+  mediapipe_vision: ^0.6.0
+  image: ^4.13.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -25,5 +30,15 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/mediapipe/
     - signmada_avatar_kit/avatar.html
     - signmada_avatar_kit/signs/
+    - model(video+sign(.npz) sortie texte)/signe_fusion.onnx
+    - assets/models/sign_labels.json
+    - assets/models/sign_prototypes.bin
+
+hooks:
+  user_defines:
+    mediapipe_vision:
+      tasks: [holistic_landmarker]
+      models: [holistic_landmarker]

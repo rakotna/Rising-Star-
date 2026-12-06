@@ -6,7 +6,7 @@ Madagascar. L'interface est disponible en malgache et en français.
 
 ## Prérequis
 
-- Flutter SDK 3.3 ou ultérieur
+- Flutter SDK 3.44 ou ultérieur
 - Dart SDK fourni avec Flutter
 - Android Studio avec le SDK Android et Platform-Tools (ADB) pour compiler ou lancer l'application sur Android
 
@@ -58,6 +58,27 @@ L'APK généré se trouve dans
 `build/app/outputs/flutter-apk/app-release.apk`. Il peut ensuite être transféré
 sur le téléphone et installé manuellement ; cela ne permet pas le prévisualiser
 en direct depuis Codespaces.
+
+## Reconnaissance vidéo des signes
+
+Sur Android, l'écran « Signes → Texte » peut capturer un signe avec la caméra.
+Le modèle ONNX renvoie un embedding, pas directement une classe ni un mot :
+l'application compare donc cet embedding à ceux calculés depuis les vidéos
+annotées et affiche le mot de l'exemple le plus proche. Cette correspondance
+est expérimentale, et sa similarité n'est pas un score de confiance calibré ;
+le texte reconnu peut être corrigé dans l'écran.
+
+Pour reconstruire les prototypes à partir des vidéos et fichiers `.npz` du
+dossier de données fourni :
+
+```bash
+python -m pip install -r tool/sign_recognizer/requirements.txt
+python tool/sign_recognizer/build_prototypes.py
+```
+
+Le script écrit les fichiers chargés par l'application dans `assets/models/`.
+La reconnaissance vidéo nécessite Android 9 (API 28) ou ultérieur et
+l'autorisation caméra.
 
 ## Structure
 
