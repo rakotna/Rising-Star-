@@ -71,6 +71,14 @@ $('go').onclick=()=>{const tk=norm($('txt').value).split(' ').filter(Boolean),w=
  for(let i=0;i<tk.length;){let hit=0;for(let n=Math.min(4,tk.length-i);n>=1&&!hit;n--){const p=tk.slice(i,i+n).join(' ');if(SG[p]){w.push(p);i+=n;hit=1}}
   if(!hit){w.push(tk[i]);i++}}
  run(w)};
+async function loadRequestedSigns(){const query=new URLSearchParams(location.search).get('signs');if(!query)return;
+ try{const requested=JSON.parse(query),words=[];
+  for(const item of requested){if(typeof item.word!=='string'||typeof item.file!=='string')throw new Error('Entrée de signe invalide');
+   const response=await fetch('signs/'+encodeURIComponent(item.file));if(!response.ok)throw new Error('Signe introuvable : '+item.word);
+   await addBuf(await response.arrayBuffer());words.push(norm(item.word))}
+  $('txt').value=requested.map(item=>item.word).join(' ');run(words)
+ }catch(error){$('msg').textContent='Impossible de charger le signe : '+String(error)}}
+loadRequestedSigns();
 // ---- images
 const mkF=()=>({a:new Float32Array(TOT),l:0,r:0,hl:0,hr:0}),F1=mkF(),F2=mkF(),S1=mkF(),S2=mkF();
 function raw(d,o){const s=d.s,f=d.f;o.a.set(s.P.subarray(f*NP,f*NP+NP),0);o.a.set(s.F.subarray(f*NF,f*NF+NF),NP);

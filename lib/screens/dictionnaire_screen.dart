@@ -41,7 +41,7 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
       (s) => s.id == _featuredId,
       orElse: () => kSignDictionary.first,
     );
-    final filtered = kSignDictionary.where((item) {
+    final filtered = _repository.all.where((item) {
       final matchesCat = _selectedCategory == null || _query.trim().isNotEmpty
           ? true
           : item.category == _selectedCategory;

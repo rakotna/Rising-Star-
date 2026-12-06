@@ -1,20 +1,18 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../models/models.dart';
 import '../state/app_state.dart';
 
 class SignAvatarScreen extends StatefulWidget {
-  final List<String> signIds;
+  final List<SignEntry> signs;
 
-  const SignAvatarScreen({super.key, required this.signIds});
+  const SignAvatarScreen({super.key, required this.signs});
 
-  static const _signAssets = {
-    'tsingy': 'signmada_avatar_kit/signs/tsingy.sgn',
-  };
-
-  static bool supportsSign(String id) => _signAssets.containsKey(id);
+  static bool supportsSign(SignEntry sign) => sign.avatarFile != null;
 
   @override
   State<SignAvatarScreen> createState() => _SignAvatarScreenState();
@@ -35,6 +33,35 @@ class _SignAvatarScreenState extends State<SignAvatarScreen> {
   Future<void> _createWebView() async {
     try {
       final controller = WebViewController();
+      final signs = widget.signs.where(SignAvatarScreen.supportsSign).toList();
+      if (signs.isEmpty) {
+        _setError('Aucun fichier .sgn disponible pour ce signe.');
+        return;
+      }
+      if (kIsWeb) {
+        final uri = Uri.base
+            .resolve('assets/signmada_avatar_kit/avatar.html')
+            .replace(
+          queryParameters: {
+            'signs': jsonEncode(
+              signs
+                  .map((sign) => {
+                        'word': sign.titleMg,
+                        'file': sign.avatarFile,
+                      })
+                  .toList(),
+            ),
+          },
+        );
+        await controller.loadRequest(uri);
+        if (!mounted) return;
+        setState(() {
+          _controller = controller;
+          _isLoading = false;
+        });
+        return;
+      }
+
       await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
       await controller.addJavaScriptChannel(
         'SignMadaBridge',
@@ -62,19 +89,11 @@ class _SignAvatarScreenState extends State<SignAvatarScreen> {
     if (_hasLoadedSigns) return;
     _hasLoadedSigns = true;
     try {
-      final signIds =
-          widget.signIds.where(SignAvatarScreen.supportsSign).toSet().toList();
-      if (signIds.isEmpty) {
-        _setError(
-          AppStateScope.of(context).isMg
-              ? 'Tsy misy famantarana .sgn azo alefa amin’ny avatar.'
-              : 'Aucun signe .sgn disponible pour l’avatar.',
-        );
-        return;
-      }
       final encodedSigns = <String>[];
-      for (final id in signIds) {
-        final bytes = await rootBundle.load(SignAvatarScreen._signAssets[id]!);
+      for (final sign in widget.signs.where(SignAvatarScreen.supportsSign)) {
+        final bytes = await rootBundle.load(
+          'signmada_avatar_kit/signs/${sign.avatarFile}',
+        );
         encodedSigns.add(
           jsonEncode(base64Encode(
             bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
@@ -85,11 +104,15 @@ class _SignAvatarScreenState extends State<SignAvatarScreen> {
       final loadCalls = encodedSigns
           .map((encoded) => 'await SignMada.addB64($encoded);')
           .join();
+      final words = widget.signs
+          .where(SignAvatarScreen.supportsSign)
+          .map((sign) => sign.titleMg)
+          .toList();
       await controller.runJavaScript('''
         (async () => {
           try {
             $loadCalls
-            SignMada.play(${jsonEncode(signIds)});
+            SignMada.play(${jsonEncode(words)});
             SignMadaBridge.postMessage('ready');
           } catch (error) {
             SignMadaBridge.postMessage('error:' + String(error));

@@ -97,7 +97,7 @@ class _VoiceToSignScreenState extends State<VoiceToSignScreen> {
     final state = AppStateScope.of(context);
     final isMg = state.isMg;
     final avatarSigns = _results
-        .where((sign) => SignAvatarScreen.supportsSign(sign.id))
+        .where(SignAvatarScreen.supportsSign)
         .toList();
 
     return AppCanvas(
@@ -242,7 +242,7 @@ class _VoiceToSignScreenState extends State<VoiceToSignScreen> {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => SignAvatarScreen(
-                      signIds: avatarSigns.map((sign) => sign.id).toList(),
+                      signs: avatarSigns,
                     ),
                   ),
                 ),

@@ -39,7 +39,7 @@ class SignDetailScreen extends StatelessWidget {
             sign: sign,
             isMg: isMg,
             onPlay: () {
-              if (!SignAvatarScreen.supportsSign(sign.id)) {
+              if (!SignAvatarScreen.supportsSign(sign)) {
                 _showComingSoon(
                   context,
                   isMg ? 'Horonan-tsary' : 'Lecture vidéo',
@@ -48,7 +48,7 @@ class SignDetailScreen extends StatelessWidget {
               }
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => SignAvatarScreen(signIds: [sign.id]),
+                  builder: (_) => SignAvatarScreen(signs: [sign]),
                 ),
               );
             },

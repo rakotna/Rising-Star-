@@ -49,9 +49,9 @@ Ouvrez `avatar.html` dans un navigateur, cliquez sur **Charger des signes (.sgn)
 
 ## 3. Brancher dans Flutter
 
-Dépendance : `webview_flutter`. Dans Rising Star, `pubspec.yaml` référence directement l’avatar et `signs/tsingy.sgn` comme assets.
+Dépendances : `webview_flutter` et son implémentation Web `webview_flutter_web`. Rising Star inclut l’index et le dossier `signs/` comme assets afin que les `.sgn` puissent être chargés à la demande.
 
-Dans l’application Rising Star, `tsingy.sgn` est le premier signe relié au dictionnaire et à la traduction texte/transcription vocale. Après une correspondance dans le dictionnaire, le bouton **Jouer sur l’avatar** ouvre l’avatar 3D. Cette première étape fonctionne sans API IA ; l’analyse de phrases par OpenRouter et la vidéo-vers-texte restent à ajouter séparément.
+Dans l’application Rising Star, la traduction locale recherche les mots dans `signs/index.json`. Un mot trouvé peut être joué sur l’avatar 3D depuis la traduction texte ou la transcription vocale. Le navigateur charge l’avatar comme une page Web et récupère uniquement les signes demandés. La correspondance reste littérale : l’analyse de phrases par OpenRouter et la vidéo-vers-texte restent à ajouter séparément.
 
 ```dart
 final c = WebViewController()

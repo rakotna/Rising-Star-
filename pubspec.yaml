@@ -15,6 +15,7 @@ dependencies:
 
   material_ui: any
   share_plus: ^13.3.1
+  webview_flutter_web: ^0.2.3+4
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -25,4 +26,4 @@ flutter:
   assets:
     - assets/images/
     - signmada_avatar_kit/avatar.html
-    - signmada_avatar_kit/signs/tsingy.sgn
+    - signmada_avatar_kit/signs/

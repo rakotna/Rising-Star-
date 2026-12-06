@@ -18,13 +18,16 @@ class DictionaryVoiceToSignBackend implements VoiceToSignBackend {
 
   @override
   Future<List<SignEntry>> translate(String transcript, AppLang language) async {
+    await repository.load();
     final normalizedTranscript = _normalize(transcript);
     if (normalizedTranscript.isEmpty) return const [];
+    final searchableTranscript = ' $normalizedTranscript ';
 
     return repository.all.where((sign) {
       final phrases = [sign.titleFr, sign.titleMg].map(_normalize);
       return phrases.any(
-        (phrase) => phrase.isNotEmpty && normalizedTranscript.contains(phrase),
+        (phrase) =>
+            phrase.isNotEmpty && searchableTranscript.contains(' $phrase '),
       );
     }).toList();
   }

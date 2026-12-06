@@ -43,6 +43,7 @@ class SignEntry {
   final String levelFr;
   final bool validated;
   final String language;
+  final String? avatarFile;
 
   const SignEntry({
     required this.id,
@@ -61,9 +62,33 @@ class SignEntry {
     this.levelFr = 'Niveau débutant',
     this.validated = true,
     this.language = 'Malagasy',
+    this.avatarFile,
   });
 
-  String get displayTitle => '$titleFr / $titleMg';
+  SignEntry copyWith({String? avatarFile}) {
+    return SignEntry(
+      id: id,
+      titleMg: titleMg,
+      titleFr: titleFr,
+      descMg: descMg,
+      descFr: descFr,
+      category: category,
+      duration: duration,
+      imageKey: imageKey,
+      tipsMg: tipsMg,
+      tipsFr: tipsFr,
+      gestureStepsMg: gestureStepsMg,
+      gestureStepsFr: gestureStepsFr,
+      levelMg: levelMg,
+      levelFr: levelFr,
+      validated: validated,
+      language: language,
+      avatarFile: avatarFile ?? this.avatarFile,
+    );
+  }
+
+  String get displayTitle =>
+      titleFr == titleMg ? titleMg : '$titleFr / $titleMg';
 }
 
 enum ChatMessageMode { voice, sign, text }
