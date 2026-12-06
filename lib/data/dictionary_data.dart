@@ -16,8 +16,8 @@ const Map<ImageAssetKey, String> kImageAssets = {
 const List<SignEntry> kSignDictionary = [
   SignEntry(
     id: 'salama',
-    titleMg: 'Salama / Bonjour',
-    titleFr: 'Salama / Bonjour',
+    titleMg: 'Salama',
+    titleFr: 'Bonjour',
     descMg: "Fiarahabana fanao isan'andro",
     descFr: 'Salutation du quotidien',
     category: SignCategory.salutations,
@@ -30,8 +30,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'misaotra',
-    titleMg: 'Misaotra / Merci',
-    titleFr: 'Misaotra / Merci',
+    titleMg: 'Misaotra',
+    titleFr: 'Merci',
     descMg: 'Fisaorana sy fankasitrahana',
     descFr: 'Formule de politesse et gratitude',
     category: SignCategory.salutations,
@@ -44,8 +44,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'mila-fanampiana',
-    titleMg: 'Mila fanampiana / Aide',
-    titleFr: "Mila fanampiana / Besoin d'aide",
+    titleMg: 'Vonjy taitra',
+    titleFr: 'Au secours',
     descMg: 'Fangatahana fanampiana haingana',
     descFr: "Demande d'assistance immédiate",
     category: SignCategory.urgence,
@@ -58,8 +58,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'afo-vonjy',
-    titleMg: 'Afo / Alerte incendie',
-    titleFr: 'Afo / Alerte incendie',
+    titleMg: 'Afo',
+    titleFr: 'Alerte incendie',
     descMg: 'Fanairana loza sy fivoahana maika',
     descFr: "Signal d'urgence et évacuation",
     category: SignCategory.urgence,
@@ -72,8 +72,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'fivoriana',
-    titleMg: 'Fivoriana / Réunion',
-    titleFr: 'Fivoriana / Réunion',
+    titleMg: 'Fivoriana',
+    titleFr: 'Réunion',
     descMg: 'Fiaraha-miasa sy dinika',
     descFr: 'Rencontre professionnelle ou équipe',
     category: SignCategory.travail,
@@ -86,8 +86,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'dokotera',
-    titleMg: 'Dokotera / Médecin',
-    titleFr: 'Dokotera / Médecin',
+    titleMg: 'Dokotera',
+    titleFr: 'Médecin',
     descMg: 'Fitsaboana sy tobim-pahasalamana',
     descFr: 'Consultation médicale ou hôpital',
     category: SignCategory.sante,
@@ -100,8 +100,8 @@ const List<SignEntry> kSignDictionary = [
   ),
   SignEntry(
     id: 'isa-123',
-    titleMg: 'Iray, Roa, Telo / 1, 2, 3',
-    titleFr: 'Iray, Roa, Telo / 1, 2, 3',
+    titleMg: 'Iray, Roa, Telo',
+    titleFr: '1, 2, 3',
     descMg: 'Fanisana fototra amin’ny tanana',
     descFr: 'Chiffres de base en langue des signes',
     category: SignCategory.chiffres,

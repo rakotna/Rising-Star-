@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/dictionary_data.dart';
+import '../data/sign_repository.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/asset_image_fallback.dart';
+import 'sign_detail_screen.dart';
 
 class DictionnaireScreen extends StatefulWidget {
   const DictionnaireScreen({super.key});
@@ -19,6 +21,15 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
   String _featuredId = 'salama';
   bool _slowSpeed = true;
   bool _looping = true;
+  final _repository = SignRepository.instance;
+
+  void _openDetail(SignEntry sign) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SignDetailScreen(signId: sign.id),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,13 +41,10 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
       (s) => s.id == _featuredId,
       orElse: () => kSignDictionary.first,
     );
-    final isFav = state.favorites.contains(featured.id);
-
     final filtered = kSignDictionary.where((item) {
-      final matchesCat =
-          _selectedCategory == null || _query.trim().isNotEmpty
-              ? true
-              : item.category == _selectedCategory;
+      final matchesCat = _selectedCategory == null || _query.trim().isNotEmpty
+          ? true
+          : item.category == _selectedCategory;
       final q = _query.trim().toLowerCase();
       final matchesQuery = q.isEmpty ||
           item.titleMg.toLowerCase().contains(q) ||
@@ -51,28 +59,31 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Malagasy & Français',
-                      style: AppTypography.labelSm(
-                        isDark
-                            ? AppColors.darkSecondary
-                            : AppColors.lightSecondary,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Malagasy & Français',
+                        style: AppTypography.labelSm(
+                          isDark
+                              ? AppColors.darkSecondary
+                              : AppColors.lightSecondary,
+                        ),
                       ),
-                    ),
-                    Text(
-                      isMg ? "Rakibolan'ny tanana" : 'Dictionnaire de signes',
-                      style: AppTypography.headlineMd(
-                        isDark
-                            ? AppColors.darkOnSurface
-                            : AppColors.lightOnSurface,
+                      Text(
+                        isMg ? "Rakibolan'ny tanana" : 'Dictionnaire de signes',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.headlineMd(
+                          isDark
+                              ? AppColors.darkOnSurface
+                              : AppColors.lightOnSurface,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: state.toggleLang,
@@ -122,14 +133,14 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                     label: isMg ? 'Vonjy' : 'Urgence',
                     icon: Icons.warning,
                     selected: _selectedCategory == SignCategory.urgence,
-                    onTap: () =>
-                        setState(() => _selectedCategory = SignCategory.urgence),
+                    onTap: () => setState(
+                        () => _selectedCategory = SignCategory.urgence),
                   ),
                   _CatChip(
                     label: isMg ? 'Asa' : 'Travail',
                     selected: _selectedCategory == SignCategory.travail,
-                    onTap: () =>
-                        setState(() => _selectedCategory = SignCategory.travail),
+                    onTap: () => setState(
+                        () => _selectedCategory = SignCategory.travail),
                   ),
                   _CatChip(
                     label: isMg ? 'Fahasalamana' : 'Santé',
@@ -140,8 +151,8 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                   _CatChip(
                     label: isMg ? 'Isa' : 'Chiffres',
                     selected: _selectedCategory == SignCategory.chiffres,
-                    onTap: () =>
-                        setState(() => _selectedCategory = SignCategory.chiffres),
+                    onTap: () => setState(
+                        () => _selectedCategory = SignCategory.chiffres),
                   ),
                   _CatChip(
                     label: isMg ? 'Rehetra' : 'Tous',
@@ -183,8 +194,7 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                             minimumSize: const Size(0, 36),
                             shape: const StadiumBorder(),
                           ),
-                          icon: Icon(
-                              _looping ? Icons.repeat : Icons.pause,
+                          icon: Icon(_looping ? Icons.repeat : Icons.pause,
                               size: 16),
                           label: Text(
                             _looping
@@ -222,13 +232,20 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                           ],
                         ),
                       ),
-                      IconButton.filledTonal(
-                        onPressed: () => state.toggleFavorite(featured.id),
-                        icon: Icon(
-                          isFav ? Icons.favorite : Icons.favorite_border,
-                          color: isDark
-                              ? AppColors.darkPrimary
-                              : AppColors.lightPrimary,
+                      ListenableBuilder(
+                        listenable: _repository,
+                        builder: (context, _) => IconButton.filledTonal(
+                          onPressed: () {
+                            _repository.toggleFavorite(featured.id);
+                          },
+                          icon: Icon(
+                            _repository.isFavorite(featured.id)
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: isDark
+                                ? AppColors.darkPrimary
+                                : AppColors.lightPrimary,
+                          ),
                         ),
                       ),
                     ],
@@ -276,6 +293,17 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.tonalIcon(
+                      onPressed: () => _openDetail(featured),
+                      icon: const Icon(Icons.open_in_new_rounded),
+                      label: Text(isMg
+                          ? 'Jereo ny antsipiriany'
+                          : 'Voir le détail du signe'),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -285,50 +313,55 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
             ...filtered.map((sign) {
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(
+                child: Material(
                   color: isDark
                       ? AppColors.darkSurfaceContainerLow
                       : AppColors.lightSurfaceContainerLowest,
                   borderRadius: BorderRadius.circular(20),
-                ),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(10),
-                  onTap: () {
-                    state.triggerHaptic();
-                    setState(() => _featuredId = sign.id);
-                  },
-                  leading: AssetImageFallback(
-                    imageKey: sign.imageKey,
-                    alt: isMg ? sign.titleMg : sign.titleFr,
-                    width: 64,
-                    height: 64,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  title: Text(
-                    isMg ? sign.titleMg : sign.titleFr,
-                    style: AppTypography.bodyMd(
-                      isDark
-                          ? AppColors.darkOnSurface
-                          : AppColors.lightOnSurface,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(10),
+                    onTap: () {
+                      state.triggerHaptic();
+                      setState(() => _featuredId = sign.id);
+                    },
+                    leading: AssetImageFallback(
+                      imageKey: sign.imageKey,
+                      alt: isMg ? sign.titleMg : sign.titleFr,
+                      width: 64,
+                      height: 64,
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  ),
-                  subtitle: Text(
-                    '${sign.category.name} • ${sign.duration}',
-                    style: AppTypography.labelSm(
-                      sign.category == SignCategory.urgence
-                          ? (isDark
-                              ? AppColors.darkError
-                              : AppColors.lightError)
-                          : (isDark
-                              ? AppColors.darkOnSurfaceVariant
-                              : AppColors.lightOnSurfaceVariant),
+                    title: Text(
+                      isMg ? sign.titleMg : sign.titleFr,
+                      style: AppTypography.bodyMd(
+                        isDark
+                            ? AppColors.darkOnSurface
+                            : AppColors.lightOnSurface,
+                      ),
                     ),
-                  ),
-                  trailing: Icon(
-                    Icons.play_circle,
-                    size: 28,
-                    color:
-                        isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
+                    subtitle: Text(
+                      '${sign.category.name} • ${sign.duration}',
+                      style: AppTypography.labelSm(
+                        sign.category == SignCategory.urgence
+                            ? (isDark
+                                ? AppColors.darkError
+                                : AppColors.lightError)
+                            : (isDark
+                                ? AppColors.darkOnSurfaceVariant
+                                : AppColors.lightOnSurfaceVariant),
+                      ),
+                    ),
+                    trailing: IconButton(
+                      tooltip: isMg ? 'Hijery ny famantarana' : 'Voir le signe',
+                      onPressed: () => _openDetail(sign),
+                      icon: Icon(
+                        Icons.play_circle,
+                        size: 28,
+                        color: isDark
+                            ? AppColors.darkPrimary
+                            : AppColors.lightPrimary,
+                      ),
+                    ),
                   ),
                 ),
               );
