@@ -49,16 +49,18 @@ Ouvrez `avatar.html` dans un navigateur, cliquez sur **Charger des signes (.sgn)
 
 ## 3. Brancher dans Flutter
 
-Dépendance : `webview_flutter`. Placez `avatar.html` et les `.sgn` dans `assets/avatar/` (déclarez-les dans `pubspec.yaml`).
+Dépendance : `webview_flutter`. Dans Rising Star, `pubspec.yaml` référence directement l’avatar et `signs/tsingy.sgn` comme assets.
+
+Dans l’application Rising Star, `tsingy.sgn` est le premier signe relié au dictionnaire et à la traduction texte/transcription vocale. Après une correspondance dans le dictionnaire, le bouton **Jouer sur l’avatar** ouvre l’avatar 3D. Cette première étape fonctionne sans API IA ; l’analyse de phrases par OpenRouter et la vidéo-vers-texte restent à ajouter séparément.
 
 ```dart
 final c = WebViewController()
   ..setJavaScriptMode(JavaScriptMode.unrestricted)
-  ..loadFlutterAsset('assets/avatar/avatar.html');
+  ..loadFlutterAsset('signmada_avatar_kit/avatar.html');
 
 Future<void> jouer(List<String> mots) async {
   for (final m in mots) {
-    final bytes = await rootBundle.load('assets/avatar/${m.replaceAll(' ', '_')}.sgn');
+    final bytes = await rootBundle.load('signmada_avatar_kit/signs/${m.replaceAll(' ', '_')}.sgn');
     await c.runJavaScript("SignMada.addB64('${base64Encode(bytes.buffer.asUint8List())}')");
   }
   await c.runJavaScript("SignMada.play(${jsonEncode(mots)})");

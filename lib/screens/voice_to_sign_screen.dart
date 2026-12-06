@@ -9,6 +9,7 @@ import '../widgets/asset_image_fallback.dart';
 import '../widgets/glass.dart';
 import '../widgets/gradient_button.dart';
 import 'sign_detail_screen.dart';
+import 'sign_avatar_screen.dart';
 
 class VoiceToSignScreen extends StatefulWidget {
   final String? initialTranscript;
@@ -95,6 +96,9 @@ class _VoiceToSignScreenState extends State<VoiceToSignScreen> {
   Widget build(BuildContext context) {
     final state = AppStateScope.of(context);
     final isMg = state.isMg;
+    final avatarSigns = _results
+        .where((sign) => SignAvatarScreen.supportsSign(sign.id))
+        .toList();
 
     return AppCanvas(
       glows: const [
@@ -147,7 +151,9 @@ class _VoiceToSignScreenState extends State<VoiceToSignScreen> {
             ),
             const SizedBox(height: 22),
             Text(
-              isMg ? 'Lahatsoratra azo' : 'Transcription reçue',
+              isMg
+                  ? 'Lahatsoratra na transcription feo'
+                  : 'Texte ou transcription vocale',
               style: AppTypography.titleLg(AppColors.onSurface),
             ),
             const SizedBox(height: 10),
@@ -228,6 +234,36 @@ class _VoiceToSignScreenState extends State<VoiceToSignScreen> {
                     ),
                   ),
                 ),
+            ],
+            if (_hasTranslated && avatarSigns.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              GradientButton(
+                key: const ValueKey('play-sign-avatar'),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SignAvatarScreen(
+                      signIds: avatarSigns.map((sign) => sign.id).toList(),
+                    ),
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.view_in_ar,
+                        color: AppColors.onPrimary,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        isMg ? 'Alefaso amin’ny avatar' : 'Jouer sur l’avatar',
+                        style: AppTypography.titleMd(AppColors.onPrimary),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
             if (_hasTranslated && _results.isEmpty && _message == null) ...[
               const SizedBox(height: 16),

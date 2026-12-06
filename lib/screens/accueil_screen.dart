@@ -383,6 +383,7 @@ class _CategoryChips extends StatelessWidget {
       SignCategory.travail,
       SignCategory.sante,
       SignCategory.salutations,
+      SignCategory.nature,
     ];
 
     return SizedBox(
@@ -786,6 +787,7 @@ String _categoryLabel(SignCategory category, bool isMg) {
       SignCategory.sante => 'Santé',
       SignCategory.salutations => 'Salutations',
       SignCategory.chiffres => 'Chiffres',
+      SignCategory.nature => 'Nature',
     };
   }
   return switch (category) {
@@ -794,6 +796,7 @@ String _categoryLabel(SignCategory category, bool isMg) {
     SignCategory.sante => 'Fahasalamana',
     SignCategory.salutations => 'Fiarahabana',
     SignCategory.chiffres => 'Isa',
+    SignCategory.nature => 'Natiora',
   };
 }
 
@@ -804,5 +807,6 @@ IconData _categoryIcon(SignCategory category) {
     SignCategory.sante => Icons.medical_services_outlined,
     SignCategory.salutations => Icons.waving_hand,
     SignCategory.chiffres => Icons.pin_outlined,
+    SignCategory.nature => Icons.landscape_outlined,
   };
 }

@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   google_fonts: ^6.3.0
   shared_preferences: ^2.2.3
+  webview_flutter: ^4.14.1
 
   material_ui: any
   share_plus: ^13.3.1
@@ -23,3 +24,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - signmada_avatar_kit/avatar.html
+    - signmada_avatar_kit/signs/tsingy.sgn

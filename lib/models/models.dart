@@ -16,7 +16,7 @@ enum AppScreen {
   parametres,
 }
 
-enum SignCategory { salutations, urgence, travail, sante, chiffres }
+enum SignCategory { salutations, urgence, travail, sante, chiffres, nature }
 
 enum ImageAssetKey {
   onboardingHands,

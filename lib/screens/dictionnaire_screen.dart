@@ -155,6 +155,13 @@ class _DictionnaireScreenState extends State<DictionnaireScreen> {
                         () => _selectedCategory = SignCategory.chiffres),
                   ),
                   _CatChip(
+                    label: isMg ? 'Natiora' : 'Nature',
+                    icon: Icons.landscape_outlined,
+                    selected: _selectedCategory == SignCategory.nature,
+                    onTap: () =>
+                        setState(() => _selectedCategory = SignCategory.nature),
+                  ),
+                  _CatChip(
                     label: isMg ? 'Rehetra' : 'Tous',
                     selected: _selectedCategory == null,
                     onTap: () => setState(() => _selectedCategory = null),

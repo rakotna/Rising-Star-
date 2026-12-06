@@ -8,6 +8,7 @@ import '../widgets/app_canvas.dart';
 import '../widgets/asset_image_fallback.dart';
 import '../widgets/glass.dart';
 import '../widgets/gradient_button.dart';
+import 'sign_avatar_screen.dart';
 
 class SignDetailScreen extends StatelessWidget {
   final String signId;
@@ -37,10 +38,20 @@ class SignDetailScreen extends StatelessWidget {
           _Hero(
             sign: sign,
             isMg: isMg,
-            onPlay: () => _showComingSoon(
-              context,
-              isMg ? 'Horonan-tsary' : 'Lecture vidéo',
-            ),
+            onPlay: () {
+              if (!SignAvatarScreen.supportsSign(sign.id)) {
+                _showComingSoon(
+                  context,
+                  isMg ? 'Horonan-tsary' : 'Lecture vidéo',
+                );
+                return;
+              }
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SignAvatarScreen(signIds: [sign.id]),
+                ),
+              );
+            },
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -460,6 +471,7 @@ String _categoryLabel(SignCategory category, bool isMg) {
       SignCategory.sante => 'Santé',
       SignCategory.salutations => 'Salutations',
       SignCategory.chiffres => 'Chiffres',
+      SignCategory.nature => 'Nature',
     };
   }
   return switch (category) {
@@ -468,6 +480,7 @@ String _categoryLabel(SignCategory category, bool isMg) {
     SignCategory.sante => 'Fahasalamana',
     SignCategory.salutations => 'Fiarahabana',
     SignCategory.chiffres => 'Isa',
+    SignCategory.nature => 'Natiora',
   };
 }
 
@@ -478,5 +491,6 @@ IconData _categoryIcon(SignCategory category) {
     SignCategory.sante => Icons.medical_services_outlined,
     SignCategory.salutations => Icons.waving_hand,
     SignCategory.chiffres => Icons.pin_outlined,
+    SignCategory.nature => Icons.landscape_outlined,
   };
 }

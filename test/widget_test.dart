@@ -114,4 +114,26 @@ void main() {
         find.textContaining('Hampidirina eto ny maodely IA'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the voice bridge offers avatar playback for Tsingy',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final state = AppState();
+    await state.completeOnboarding();
+    state.navigate(AppScreen.voixSignes);
+    await tester.pumpWidget(RisingStarApp(appState: state));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'Tsingy');
+    await tester.tap(find.text('Adika ho famantarana'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tsingy / Tsingy'), findsOneWidget);
+    expect(find.byKey(const ValueKey('play-sign-avatar')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
