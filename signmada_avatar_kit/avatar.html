@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignMada — Avatar 3D</title>
+<style>
+:root{color-scheme:dark;--bg1:#1B1464;--bg2:#2B1A7E;--bg3:#8A2A6B;--tx:#fff;--tx2:#D3D0EE;--glass:rgba(255,255,255,.10);--bd:rgba(255,255,255,.20);--gold:#FFD84D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(145deg,var(--bg1),var(--bg2) 50%,var(--bg3)) fixed,#1B1464}
+body{max-width:430px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+h1{font:700 22px/28px Poppins,system-ui,sans-serif;margin:0}
+p,.small{margin:0;color:var(--tx2);font-size:13px;line-height:18px}
+#stage{position:relative;height:min(52vh,440px);min-height:320px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid var(--bd);touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#cur{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;pointer-events:none}
+#cur b{font:700 18px Poppins,system-ui,sans-serif;padding:4px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(12px)}
+#cur span{font-size:12px;color:var(--tx2)}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:20px;padding:12px;backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,label.btn{font:600 14px Inter,system-ui,sans-serif;color:var(--tx);background:var(--glass);border:1px solid var(--bd);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center}
+.on{background:linear-gradient(90deg,#1E6CF0,#7B4DFF,#E0246F)!important;border-color:transparent!important}
+textarea{width:100%;min-height:64px;resize:vertical;border-radius:16px;border:1px solid var(--bd);background:rgba(0,0,0,.2);color:var(--tx);padding:10px 12px;font:16px Inter,system-ui,sans-serif}
+input[type=range]{flex:1;accent-color:#7B4DFF}
+input[type=file]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:30px;padding:0 12px;font-size:13px}
+#msg{color:var(--gold)}
+</style></head><body>
+<div><h1>Avatar 3D · SignMada</h1><p>Chargez des signes .sgn, écrivez une phrase, jouez.</p></div>
+<div id="stage"><canvas id="c"></canvas><div id="cur"></div></div>
+<div class="glass">
+ <div class="row"><label class="btn on" for="f">Charger des signes (.sgn)</label><input id="f" type="file" accept=".sgn" multiple><span class="small" id="cnt">Aucun signe chargé</span></div>
+ <div class="chips" id="chips"></div>
+ <textarea id="txt" placeholder="Écrivez une phrase avec les mots chargés…" aria-label="Phrase à signer"></textarea>
+ <div class="row"><button id="go" class="on">Jouer la phrase</button><button id="play">Pause</button><button id="s05">0,5x</button><button id="s1" class="on">1x</button><button id="rst">Recentrer</button></div>
+ <input id="sl" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position dans la phrase">
+ <div class="small" id="msg"></div>
+</div>
+<p>Glissez sur l’avatar pour le tourner. Main dorée : forme reprise des images voisines (non détectée sur ces images).</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),V=THREE.Vector3;
+// ---- format .sgn v1 (voir README) : mêmes listes que compress_npz.py
+const G={lipsO:[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185],lipsI:[78,95,88,178,87,14,317,402,318,324,308,415,310,311,312,13,82,81,80,191],eyeR:[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7],eyeL:[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382],browR:[70,63,105,66,107],browL:[336,296,334,293,300],oval:[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109]};
+const PI=[...Array(17).keys(),23,24],FI=[...new Set([1,...Object.values(G).flat()])].sort((a,b)=>a-b);
+const PX={},FX={};PI.forEach((v,i)=>PX[v]=i);FI.forEach((v,i)=>FX[v]=i);
+const NP=PI.length*3,NF=FI.length*3,OL=NP+NF,OR=OL+63,TOT=OR+63,FPS=30,TR=8;
+const SG={};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_’'\-]/g,' ').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim();
+async function parse(buf){
+ const out=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const hl=new DataView(out).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(out,4,hl)));
+ let off=4+hl;const n=H.n;
+ const rd=k=>{const len=n*k*3,a=new Int16Array(out.slice(off,off+len*2));off+=len*2;const st=k*3;for(let i=st;i<len;i++)a[i]=a[i-st]+a[i];const f=new Float32Array(len);for(let i=0;i<len;i++)f[i]=a[i]/H.Q;return f};
+ const s={word:H.word,n,q:H.q,mL:H.mL,mR:H.mR};s.P=rd(PI.length);s.F=rd(FI.length);s.L=H.lh?rd(21):null;s.R=H.rh?rd(21):null;
+ SG[norm(H.word)]=s;return s}
+function refresh(){const k=Object.keys(SG);$('cnt').textContent=k.length?k.length+' signe(s) chargé(s)':'Aucun signe chargé';
+ $('chips').innerHTML='';k.forEach(w=>{const b=document.createElement('button');b.textContent=SG[w].word;b.onclick=()=>run([w]);$('chips').appendChild(b)})}
+// ---- API pour Flutter (WebView) : SignMada.addB64(base64), SignMada.play(['manao','fototra'])
+async function addBuf(buf){await parse(buf);refresh()}
+window.SignMada={addB64:async b=>{const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));await addBuf(u.buffer)},play:w=>run(w.map(norm)),words:()=>Object.values(SG).map(s=>s.word)};
+$('f').onchange=async e=>{for(const f of e.target.files){try{await addBuf(await f.arrayBuffer())}catch(x){$('msg').textContent='Fichier illisible : '+f.name}}e.target.value=''};
+// ---- timeline
+let tl=[],t=0,play=false,spd=1,last=performance.now();
+function build(words){tl=[];words.forEach((w,i)=>{const s=SG[w];if(i>0){const a=tl[tl.length-1];for(let k=1;k<=TR;k++)tl.push({a:{s:a.s,f:a.f},b:{s,f:0},u:k/(TR+1),s0:s})}
+ for(let f=0;f<s.n;f++)tl.push({s,f,s0:s})});$('sl').max=Math.max(1,tl.length-1)}
+function run(words){const miss=[],ok=[];words.forEach(w=>SG[w]?ok.push(w):miss.push(w));
+ $('msg').textContent=miss.length?'Pas dans le dictionnaire : '+miss.join(', '):'';
+ if(!ok.length)return;build(ok);t=0;play=true;$('play').textContent='Pause';$('play').classList.add('on')}
+$('go').onclick=()=>{const tk=norm($('txt').value).split(' ').filter(Boolean),w=[];
+ for(let i=0;i<tk.length;){let hit=0;for(let n=Math.min(4,tk.length-i);n>=1&&!hit;n--){const p=tk.slice(i,i+n).join(' ');if(SG[p]){w.push(p);i+=n;hit=1}}
+  if(!hit){w.push(tk[i]);i++}}
+ run(w)};
+// ---- images
+const mkF=()=>({a:new Float32Array(TOT),l:0,r:0,hl:0,hr:0}),F1=mkF(),F2=mkF(),S1=mkF(),S2=mkF();
+function raw(d,o){const s=d.s,f=d.f;o.a.set(s.P.subarray(f*NP,f*NP+NP),0);o.a.set(s.F.subarray(f*NF,f*NF+NF),NP);
+ o.hl=!!s.L;o.hr=!!s.R;
+ if(s.L)o.a.set(s.L.subarray(f*63,f*63+63),OL);else o.a.fill(0,OL,OR);
+ if(s.R)o.a.set(s.R.subarray(f*63,f*63+63),OR);else o.a.fill(0,OR,TOT);
+ o.l=s.L?s.mL[f]:0;o.r=s.R?s.mR[f]:0}
+function frameAt(d,o){if(d.s){raw(d,o);return}
+ raw(d.a,S1);raw(d.b,S2);
+ [[OL,'hl'],[OR,'hr']].forEach(([off,h])=>{if(!S1[h]&&S2[h])S1.a.set(S2.a.subarray(off,off+63),off);if(S1[h]&&!S2[h])S2.a.set(S1.a.subarray(off,off+63),off)});
+ for(let i=0;i<TOT;i++)o.a[i]=S1.a[i]+(S2.a[i]-S1.a[i])*d.u;
+ o.l=Math.max(S1.l,S2.l);o.r=Math.max(S1.r,S2.r)}
+// ---- scène
+const cv=$('c'),st=$('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,20);cam.position.set(0,-.05,2.3);cam.lookAt(0,-.05,0);
+const Gp=new THREE.Group();S.add(Gp);
+const mat=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,side:THREE.DoubleSide});
+const mR=mat(0x19D3F5),mL=mat(0xFF3D8B),mT=mat(0x5B38D4,.6),mH=mat(0xffffff),mHold=mat(0xFFD84D),mHead=mat(0x7B4DFF,.28);
+const cyl=new THREE.CylinderGeometry(1,1,1,10),sph=new THREE.SphereGeometry(1,14,10),UP=new V(0,1,0);
+const bone=(r,m)=>{const x=new THREE.Mesh(cyl,m);x.userData.r=r;Gp.add(x);return x};
+const ball=(r,m)=>{const x=new THREE.Mesh(sph,m);x.scale.setScalar(r);Gp.add(x);return x};
+const setB=(m,a,b)=>{const d=b.clone().sub(a),l=d.length()||1e-4;m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UP,d.normalize());m.scale.set(m.userData.r,l,m.userData.r)};
+const arms=[[12,14,16,mR],[11,13,15,mL]].map(([s,e,w,m])=>({s,e,w,b1:bone(.04,m),b2:bone(.034,m),js:ball(.05,m),je:ball(.04,m),jw:ball(.035,m)}));
+const neck=bone(.05,mT),sh=bone(.05,mT);
+const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(12),3));tg.setIndex([0,1,2,0,2,3]);Gp.add(new THREE.Mesh(tg,mT));
+const head=ball(1,mHead);
+const HB=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+const hands=[OL,OR].map(off=>({off,b:HB.map(()=>bone(.0065,mH)),j:Array.from({length:21},()=>ball(.009,mH))}));
+const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(FI.length*3),3));
+Gp.add(new THREE.Points(fg,new THREE.PointsMaterial({color:0xffffff,size:.012})));
+const lines=[['lipsO',0xFF6BA6,1],['lipsI',0xFF6BA6,1],['eyeR',0x19D3F5,1],['eyeL',0x19D3F5,1],['oval',0xD3D0EE,1],['browR',0xffffff,0],['browL',0xffffff,0]].map(([k,c,lp])=>{
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(G[k].length*3),3));
+ Gp.add(new(lp?THREE.LineLoop:THREE.Line)(g,new THREE.LineBasicMaterial({color:c})));return{k,g}});
+const pt=(a,i)=>new V(a[i],a[i+1],a[i+2]);
+function draw(o){const a=o.a,p=i=>pt(a,PX[i]*3),j={};[11,12,13,14,15,16,23,24].forEach(i=>j[i]=p(i));
+ arms.forEach(r=>{setB(r.b1,j[r.s],j[r.e]);setB(r.b2,j[r.e],j[r.w]);r.js.position.copy(j[r.s]);r.je.position.copy(j[r.e]);r.jw.position.copy(j[r.w])});
+ const sm=j[11].clone().lerp(j[12],.5);setB(sh,j[11],j[12]);
+ const fp=id=>pt(a,NP+FX[id]*3);setB(neck,sm,fp(152).lerp(sm,.25));
+ const ta=tg.attributes.position;[j[12],j[11],j[23],j[24]].forEach((q,i)=>ta.setXYZ(i,q.x,q.y,q.z));ta.needsUpdate=true;
+ const fa=fg.attributes.position;FI.forEach((id,i)=>{const q=fp(id);fa.setXYZ(i,q.x,q.y,q.z)});fa.needsUpdate=true;
+ lines.forEach(l=>{const pa=l.g.attributes.position;G[l.k].forEach((id,i)=>{const q=fp(id);pa.setXYZ(i,q.x,q.y,q.z)});pa.needsUpdate=true});
+ const oc=new V();G.oval.forEach(i=>oc.add(fp(i)));oc.divideScalar(G.oval.length);head.position.copy(oc).add(new V(0,0,-.05));head.scale.set(.095,.12,.1);
+ hands.forEach((h,hi)=>{const state=hi?o.r:o.l,m=state===3?mHold:mH,vis=state>0;
+  const hp=[];for(let k=0;k<21;k++)hp.push(pt(a,h.off+k*3));
+  h.b.forEach((x,i)=>{x.visible=vis;if(vis){setB(x,hp[HB[i][0]],hp[HB[i][1]]);x.material=m}});
+  h.j.forEach((x,i)=>{x.visible=vis;if(vis){x.position.copy(hp[i]);x.material=m}})})}
+// ---- lecture
+const sl=$('sl');
+function qtxt(s){const f=(n,q)=>q[0]?`${n} ${q[1]}/${q[0]}`:`${n} repos`;return f('Main G',s.q.L)+' · '+f('Main D',s.q.R)}
+function loop(n){const dt=(n-last)/1000;last=n;
+ if(tl.length){if(play){t+=dt*FPS*spd;if(t>=tl.length-1){t=tl.length-1;play=false;$('play').textContent='Lire';$('play').classList.remove('on')}sl.value=t}
+  const i=Math.floor(t),j=Math.min(i+1,tl.length-1),u=t-i;frameAt(tl[i],F1);frameAt(tl[j],F2);
+  const o=F1;for(let k=0;k<TOT;k++)o.a[k]+=(F2.a[k]-o.a[k])*u;
+  if(u>=.5){o.l=F2.l;o.r=F2.r}
+  draw(o);const s=tl[Math.round(t)].s0;$('cur').innerHTML='<b>'+s.word+'</b><span>'+qtxt(s)+'</span>'}
+ R.render(S,cam);requestAnimationFrame(loop)}
+function fit(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(fit).observe(st);fit();
+$('play').onclick=e=>{if(!tl.length)return;if(!play&&t>=tl.length-1)t=0;play=!play;e.target.textContent=play?'Pause':'Lire';e.target.classList.toggle('on',play)};
+const setS=v=>{spd=v;$('s05').classList.toggle('on',v===.5);$('s1').classList.toggle('on',v===1)};
+$('s05').onclick=()=>setS(.5);$('s1').onclick=()=>setS(1);
+sl.oninput=()=>{t=parseFloat(sl.value)};$('rst').onclick=()=>{Gp.rotation.set(0,0,0)};
+let dr=null;st.onpointerdown=e=>{dr=e.clientX;st.setPointerCapture(e.pointerId)};st.onpointerup=()=>dr=null;
+st.onpointermove=e=>{if(dr!==null){Gp.rotation.y+=(e.clientX-dr)*.01;dr=e.clientX}};
+requestAnimationFrame(loop);
+</script></body></html>

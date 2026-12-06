@@ -1,0 +1,104 @@
+[
+ {
+  "word": "afakampitso",
+  "file": "afakampitso.sgn",
+  "frames": 65,
+  "bytes_npz": 167524,
+  "bytes_sgn": 30276,
+  "left": {
+   "raised": 0,
+   "detected": 0,
+   "real_pct": null
+  },
+  "right": {
+   "raised": 45,
+   "detected": 37,
+   "real_pct": 82
+  }
+ },
+ {
+  "word": "androany",
+  "file": "androany.sgn",
+  "frames": 48,
+  "bytes_npz": 122803,
+  "bytes_sgn": 21679,
+  "left": {
+   "raised": 0,
+   "detected": 0,
+   "real_pct": null
+  },
+  "right": {
+   "raised": 27,
+   "detected": 23,
+   "real_pct": 85
+  }
+ },
+ {
+  "word": "ankohonana",
+  "file": "ankohonana.sgn",
+  "frames": 92,
+  "bytes_npz": 218078,
+  "bytes_sgn": 44067,
+  "left": {
+   "raised": 35,
+   "detected": 28,
+   "real_pct": 80
+  },
+  "right": {
+   "raised": 35,
+   "detected": 25,
+   "real_pct": 71
+  }
+ },
+ {
+  "word": "fototra",
+  "file": "fototra.sgn",
+  "frames": 79,
+  "bytes_npz": 205813,
+  "bytes_sgn": 39943,
+  "left": {
+   "raised": 40,
+   "detected": 29,
+   "real_pct": 72
+  },
+  "right": {
+   "raised": 24,
+   "detected": 21,
+   "real_pct": 88
+  }
+ },
+ {
+  "word": "manao",
+  "file": "manao.sgn",
+  "frames": 59,
+  "bytes_npz": 150035,
+  "bytes_sgn": 31401,
+  "left": {
+   "raised": 28,
+   "detected": 19,
+   "real_pct": 68
+  },
+  "right": {
+   "raised": 33,
+   "detected": 30,
+   "real_pct": 91
+  }
+ },
+ {
+  "word": "samy hafa",
+  "file": "samy_hafa.sgn",
+  "frames": 51,
+  "bytes_npz": 131988,
+  "bytes_sgn": 26144,
+  "left": {
+   "raised": 29,
+   "detected": 23,
+   "real_pct": 79
+  },
+  "right": {
+   "raised": 29,
+   "detected": 22,
+   "real_pct": 76
+  }
+ }
+]
